@@ -172,40 +172,6 @@ describe("memory routing", () => {
 		});
 	});
 
-	test("5. rejects search functions before routing", async () => {
-		const cluster = createMemoryCluster(
-			[
-				"a",
-			],
-			{
-				allowFullScan: true,
-			},
-		);
-		const res = createResponse();
-
-		await useDbOp(
-			cluster.squirrel,
-			{
-				params: {
-					op: "find",
-				},
-				body: {},
-			} as any,
-			res as any,
-			{
-				collection: "items",
-				search: () => true,
-			} as any,
-			"find",
-		);
-
-		expect(res.statusCode).toBe(400);
-		expect(res.body).toEqual({
-			err: true,
-			msg: "Search function is not supported",
-		});
-	});
-
 	test("6. uses redirectHost for redirect when set", async () => {
 		const cluster = createMemoryCluster(
 			[

@@ -140,12 +140,6 @@ export async function useDbOp(
 			msg: "VQuery is not an object",
 		});
 
-	if (typeof data.search === "function")
-		return res.status(400).json({
-			err: true,
-			msg: "Search function is not supported",
-		});
-
 	if (undefinedPaths?.length) restoreUndefined(data, undefinedPaths);
 
 	if (op === "bulkAdd") {
